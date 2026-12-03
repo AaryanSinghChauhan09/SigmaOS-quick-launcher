@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-launcher"
+name = "SigmaOS-quick-launcher"
 tier = 2
 stability = "beta"
 language = "rust"
