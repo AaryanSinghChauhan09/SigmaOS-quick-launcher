@@ -1,12 +1,12 @@
 [package]
-name = "SigmaOS-omarchy-launcher"
+name = "SigmaOS-sigmaos-launcher"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS omarchy-launcher component"
+description = "SigmaOS sigmaos-launcher component"
 
 [lib]
-name = "omarchy_launcher"
+name = "sigmaos_launcher"
 path = "src/lib.rs"
 
 [dependencies]

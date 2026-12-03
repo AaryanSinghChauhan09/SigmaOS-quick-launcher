@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-omarchy-launcher — rofi/walker-style application launcher.
+//! SigmaOS-sigmaos-launcher — rofi/walker-style application launcher.
 //!
 //! Parses `.desktop` entries, fuzzy-searches them, tracks recency/
 //! favorites, and produces the exec line to launch. Deterministic core;
@@ -102,7 +102,7 @@ impl std::error::Error for LaunchError {}
 #[derive(Debug, Clone)]
 struct LaunchRecord { id: String, at: u64 }
 
-pub struct OmarchyLauncher {
+pub struct SigmaOSLauncher {
     apps: BTreeMap<String, DesktopEntry>,
     favorites: Vec<String>,
     recent: Vec<LaunchRecord>,
@@ -132,7 +132,7 @@ fn fuzzy_score(query: &str, target: &str) -> Option<i32> {
     if qi == q.len() { Some(score) } else { None }
 }
 
-impl OmarchyLauncher {
+impl SigmaOSLauncher {
     pub fn new() -> Self {
         Self { apps: BTreeMap::new(), favorites: Vec::new(), recent: Vec::new(), clock: 0 }
     }
@@ -233,7 +233,7 @@ impl OmarchyLauncher {
     }
 }
 
-impl Default for OmarchyLauncher {
+impl Default for SigmaOSLauncher {
     fn default() -> Self { Self::new() }
 }
 
@@ -274,7 +274,7 @@ mod tests {
 
     #[test]
     fn register_and_search() {
-        let mut m = OmarchyLauncher::new();
+        let mut m = SigmaOSLauncher::new();
         m.register(entry("gimp.desktop", "GIMP", "gimp %U"), false).unwrap();
         m.register(entry("nautilus.desktop", "Files", "nautilus %U"), false).unwrap();
         m.register(entry("hidden.desktop", "Secret", "secret"), false).unwrap();
@@ -297,7 +297,7 @@ mod tests {
 
     #[test]
     fn launch_records_recent() {
-        let mut m = OmarchyLauncher::new();
+        let mut m = SigmaOSLauncher::new();
         m.register(entry("a.desktop", "App A", "app-a"), false).unwrap();
         m.register(entry("b.desktop", "App B", "app-b"), false).unwrap();
         assert_eq!(m.launch("a.desktop").unwrap(), "app-a");
@@ -312,7 +312,7 @@ mod tests {
 
     #[test]
     fn favorites_boost_and_toggle() {
-        let mut m = OmarchyLauncher::new();
+        let mut m = SigmaOSLauncher::new();
         m.register(entry("z.desktop", "Zeta", "z"), false).unwrap();
         m.register(entry("a.desktop", "Alpha", "a"), false).unwrap();
         assert!(m.toggle_favorite("z.desktop").unwrap());
@@ -324,7 +324,7 @@ mod tests {
 
     #[test]
     fn categories_and_status() {
-        let mut m = OmarchyLauncher::new();
+        let mut m = SigmaOSLauncher::new();
         let mut e = entry("g.desktop", "GIMP", "gimp");
         e.categories = vec!["Graphics".into(), "2DGraphics".into()];
         m.register(e, false).unwrap();

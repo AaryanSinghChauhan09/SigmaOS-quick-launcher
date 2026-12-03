@@ -1,8 +1,8 @@
-// Integration test for SigmaOS-omarchy-launcher
+// Integration test for SigmaOS-sigmaos-launcher
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 
-use omarchy_launcher as _;
+use sigmaos_launcher as _;
 
 #[test]
 fn crate_links_and_runs() {

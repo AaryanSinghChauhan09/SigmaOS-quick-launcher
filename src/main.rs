@@ -1,19 +1,19 @@
-//! SigmaOS-omarchy-launcher — rofi/walker-style launcher CLI.
+//! SigmaOS-sigmaos-launcher — rofi/walker-style launcher CLI.
 //!
 //! Usage:
-//!   omarchy-launcher list [dir]         (scan .desktop files; default seed)
-//!   omarchy-launcher search <query>
-//!   omarchy-launcher launch <id>        (print exec line)
-//!   omarchy-launcher favorite <id>
-//!   omarchy-launcher recent
-//!   omarchy-launcher category <cat>
+//!   sigmaos-launcher list [dir]         (scan .desktop files; default seed)
+//!   sigmaos-launcher search <query>
+//!   sigmaos-launcher launch <id>        (print exec line)
+//!   sigmaos-launcher favorite <id>
+//!   sigmaos-launcher recent
+//!   sigmaos-launcher category <cat>
 
-use omarchy_launcher::{DesktopEntry, OmarchyLauncher};
+use sigmaos_launcher::{DesktopEntry, SigmaOSLauncher};
 use std::path::Path;
 use std::process::exit;
 
-fn seed() -> OmarchyLauncher {
-    let mut m = OmarchyLauncher::new();
+fn seed() -> SigmaOSLauncher {
+    let mut m = SigmaOSLauncher::new();
     let apps = [
         ("org.gnome.Nautilus.desktop", "Files", "nautilus %U", "System-Files", "file;folder;"),
         ("gimp.desktop", "GIMP", "gimp %U", "Graphics", "paint;photo;image;"),
@@ -35,7 +35,7 @@ fn seed() -> OmarchyLauncher {
     m
 }
 
-fn load_dir(m: &mut OmarchyLauncher, dir: &Path) -> usize {
+fn load_dir(m: &mut SigmaOSLauncher, dir: &Path) -> usize {
     let mut n = 0;
     if let Ok(rd) = std::fs::read_dir(dir) {
         for f in rd.flatten() {
@@ -54,7 +54,7 @@ fn load_dir(m: &mut OmarchyLauncher, dir: &Path) -> usize {
 }
 
 fn usage() -> ! {
-    eprintln!("usage: omarchy-launcher <list|search|launch|favorite|recent|category> [args]");
+    eprintln!("usage: sigmaos-launcher <list|search|launch|favorite|recent|category> [args]");
     exit(2);
 }
 
@@ -63,7 +63,7 @@ fn main() {
     if args.is_empty() { usage(); }
     let cmd = args[0].as_str();
     let rest = &args[1..];
-    let state = OmarchyLauncher::state_path();
+    let state = SigmaOSLauncher::state_path();
     let mut m = seed();
     m.load_state(&state);
     // optionally load a real .desktop dir
@@ -119,8 +119,8 @@ fn main() {
 
     match result {
         Ok(()) => {
-            if let Err(e) = m.save_state(&state) { eprintln!("omarchy-launcher: warn: save: {e}"); }
+            if let Err(e) = m.save_state(&state) { eprintln!("sigmaos-launcher: warn: save: {e}"); }
         }
-        Err(e) => { eprintln!("omarchy-launcher: {e}"); exit(1); }
+        Err(e) => { eprintln!("sigmaos-launcher: {e}"); exit(1); }
     }
 }

@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-omarchy-launcher"
+name = "SigmaOS-sigmaos-launcher"
 tier = 2
 stability = "beta"
 language = "rust"
