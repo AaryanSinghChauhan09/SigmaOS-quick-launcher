@@ -1,4 +1,4 @@
-# SigmaOS-omarchy-launcher
+# SigmaOS-quick-launcher
 
 Application Launcher for SigmaOS SigmaOS-native component
 

@@ -1,4 +1,4 @@
-// Integration test for SigmaOS-sigmaos-launcher
+// Integration test for SigmaOS-launcher
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 

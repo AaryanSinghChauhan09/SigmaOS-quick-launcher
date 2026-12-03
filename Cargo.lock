@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "SigmaOS-omarchy-launcher"
+name = "SigmaOS-quick-launcher"
 version = "0.1.0"
 dependencies = [
  "serde",
