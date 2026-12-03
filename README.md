@@ -1,6 +1,6 @@
 # SigmaOS-omarchy-launcher
 
-Application Launcher for SigmaOS inspired by Omarchy Linux
+Application Launcher for SigmaOS SigmaOS-native component
 
 - **Category:** Utilities
 - **Engine:** launcher
