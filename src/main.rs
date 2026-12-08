@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-launcher — rofi/walker-style launcher CLI.
 //!
 //! Usage:
