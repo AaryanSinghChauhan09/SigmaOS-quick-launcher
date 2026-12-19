@@ -1,6 +1,6 @@
 ---
 name: sigmaos-quick-launcher-maintenance
-description: Maintain SigmaOS-quick-launcher (system): Application launcher
+description: "Maintain SigmaOS-quick-launcher (system): Application launcher"
 ---
 
 # SigmaOS-quick-launcher Maintenance & Parity Skill
