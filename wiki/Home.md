@@ -4,7 +4,7 @@ Application launcher
 
 ## Overview
 
-`SigmaOS-quick-launcher` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-quick-launcher` — Application launcher. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
