@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-quick-launcher` code, tests, manifest
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "component" |
 | **Depends on** | "SigmaOS-system" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test --offline: 7 lib + 1 integration pass; rofi/walker-style launcher (.desktop parser, fuzzy search, recents/favorites) with JSON persistence of favorites+recents + working CLI scanning real /usr/share/applications
+- **Next Milestone:** Wayland layer-shell frontend + spawn exec
+- **CI Workflows:** ci.yml, component-ci.yml, test.yml
+- **Git State:** `main` @ 4372119; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
