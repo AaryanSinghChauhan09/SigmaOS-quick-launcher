@@ -4,7 +4,7 @@ Application launcher
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-quick-launcher`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
